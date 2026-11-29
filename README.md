@@ -99,6 +99,3 @@ See `docs/contribution_record.docx`.
 |---|---|---|
 | Susan Wanjiru | 673011 | [to be completed] |
 | Olive Mwizerwa | 672200 | [to be completed] |
-
-## AI assistance
-Claude (Anthropic) assisted with profiling and validation scripts, the Power BI workflow, DAX drafting, report-page generation and documentation. All data are real downloaded files; no observations were generated, and every reported number was checked against the data.
