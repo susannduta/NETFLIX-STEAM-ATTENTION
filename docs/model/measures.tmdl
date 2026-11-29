@@ -1,0 +1,134 @@
+createOrReplace
+
+	table _Measures
+
+		/// KPI 1. Total hours viewed in the global Top 10 (all four categories). Base measure for viewing volume.
+		measure 'Total Hours Viewed' = SUM ( Netflix_Global[Hours Viewed] )
+			formatString: #,0
+			displayFolder: 1 Netflix viewing
+
+		/// Total views (hours viewed / runtime). Netflix published views only from 18 Jun 2023, so this is blank before that date.
+		measure 'Total Views' = SUM ( Netflix_Global[Views] )
+			formatString: #,0
+			displayFolder: 1 Netflix viewing
+
+		/// Number of distinct titles (normalised name + format) that appeared in the global Top 10.
+		measure 'Titles Charted' = DISTINCTCOUNT ( Netflix_Global[Title Key] )
+			formatString: #,0
+			displayFolder: 1 Netflix viewing
+
+		/// Average hours viewed per charting title (concentration of attention).
+		measure 'Hours per Title' = DIVIDE ( [Total Hours Viewed], [Titles Charted] )
+			formatString: #,0
+			displayFolder: 1 Netflix viewing
+
+		/// Number of category-weeks a title held rank 1 in the global Top 10.
+		measure 'No.1 Weeks' = CALCULATE ( COUNTROWS ( Netflix_Global ), Netflix_Global[Weekly Rank] = 1 )
+			formatString: #,0
+			displayFolder: 1 Netflix viewing
+
+		/// KPI 4. Share of hours from Non-English categories. Denominator ignores only the Language filter, so it respects date, format and genre filters.
+		measure 'Non-English Share of Hours' = DIVIDE ( CALCULATE ( [Total Hours Viewed], Netflix_Global[Language] = "Non-English" ), CALCULATE ( [Total Hours Viewed], REMOVEFILTERS ( Netflix_Global[Language] ) ) )
+			formatString: 0.0%
+			displayFolder: 1 Netflix viewing
+
+		/// KPI 2. Staying power: average over titles of the highest cumulative weeks in the global Top 10 reached in the current filter context.
+		measure 'Avg Weeks in Top 10' = AVERAGEX ( VALUES ( Netflix_Global[Title Key] ), CALCULATE ( MAX ( Netflix_Global[Cumulative Weeks in Top 10] ) ) )
+			formatString: 0.00
+			displayFolder: 1 Netflix viewing
+
+		/// Number of distinct countries with at least one chart entry in the current context.
+		measure 'Countries Reached' = DISTINCTCOUNT ( Netflix_Country[ISO2] )
+			formatString: #,0
+			displayFolder: 2 Netflix reach and quality
+
+		/// KPI 3. Country reach: average number of countries in which each charting title appeared.
+		measure 'Avg Country Reach per Title' = AVERAGEX ( VALUES ( Netflix_Country[Title Key] ), CALCULATE ( DISTINCTCOUNT ( Netflix_Country[ISO2] ) ) )
+			formatString: 0.0
+			displayFolder: 2 Netflix reach and quality
+
+		/// Number of country-level Top 10 slots (country x week x category x rank).
+		measure 'Country Chart Entries' = COUNTROWS ( Netflix_Country )
+			formatString: #,0
+			displayFolder: 2 Netflix reach and quality
+
+		/// Volume-free popularity in countries: rank 1 = 10 points ... rank 10 = 1 point.
+		measure 'Rank Points' = SUM ( Netflix_Country[Rank Points] )
+			formatString: #,0
+			displayFolder: 2 Netflix reach and quality
+
+		/// KPI 5. Average IMDb rating of titles that charted globally in the current context (unmatched titles ignored).
+		measure 'Avg IMDb Rating' = AVERAGEX ( SUMMARIZE ( Netflix_Global, Dim_Title[Title Key], Dim_Title[IMDb Rating] ), Dim_Title[IMDb Rating] )
+			formatString: 0.00
+			displayFolder: 2 Netflix reach and quality
+
+		/// Share of Netflix titles matched to an IMDb record (data-quality indicator shown in the report).
+		measure 'IMDb Match Rate' = DIVIDE ( CALCULATE ( COUNTROWS ( Dim_Title ), Dim_Title[IMDb Match] = "Matched" ), COUNTROWS ( Dim_Title ) )
+			formatString: 0.0%
+			displayFolder: 2 Netflix reach and quality
+
+		/// Total hours viewed in the same period one year earlier.
+		measure 'Hours Viewed PY' = CALCULATE ( [Total Hours Viewed], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+			formatString: #,0
+			displayFolder: 3 Time intelligence
+
+		/// KPI 7. Year-on-year growth in hours viewed. 2022 vs 2021 is inflated because 2021 covers Jul-Dec only.
+		measure 'Hours Viewed YoY %' = DIVIDE ( [Total Hours Viewed] - [Hours Viewed PY], [Hours Viewed PY] )
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 3 Time intelligence
+
+		/// Year-to-date hours viewed.
+		measure 'Hours Viewed YTD' = TOTALYTD ( [Total Hours Viewed], Dim_Date[Date] )
+			formatString: #,0
+			displayFolder: 3 Time intelligence
+
+		/// Hours viewed in the 28 days ending on the last date in context (four Netflix weeks).
+		measure 'Hours Viewed Rolling 4 Weeks' = CALCULATE ( [Total Hours Viewed], DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -28, DAY ) )
+			formatString: #,0
+			displayFolder: 3 Time intelligence
+
+		/// Change in Non-English share versus the same period last year, in percentage points (blank when no prior year).
+		measure 'Non-English Share YoY (pp)' = VAR PriorYearShare = CALCULATE ( [Non-English Share of Hours], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ) RETURN IF ( NOT ISBLANK ( PriorYearShare ), [Non-English Share of Hours] - PriorYearShare )
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 3 Time intelligence
+
+		/// Year-on-year growth in Steam game releases.
+		measure 'Steam Releases YoY %' = DIVIDE ( [Steam Games Released] - CALCULATE ( [Steam Games Released], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ), CALCULATE ( [Steam Games Released], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ) )
+			formatString: +0.0%;-0.0%;0.0%
+			displayFolder: 3 Time intelligence
+
+		/// Number of Steam games released (by release date) in the current context.
+		measure 'Steam Games Released' = COUNTROWS ( Steam_Games )
+			formatString: #,0
+			displayFolder: 4 Steam
+
+		/// KPI 6. Positive reviews / (positive + negative reviews).
+		measure 'Steam Positive Review Ratio' = DIVIDE ( SUM ( Steam_Games[Positive] ), SUM ( Steam_Games[Total Reviews] ) )
+			formatString: 0.0%
+			displayFolder: 4 Steam
+
+		/// Sum of owner-band midpoints (SteamSpy estimate); indicative scale only.
+		measure 'Steam Estimated Owners' = SUM ( Steam_Games[Owners (midpoint)] )
+			formatString: #,0
+			displayFolder: 4 Steam
+
+		/// Median current price in USD (robust to the few very high-priced listings).
+		measure 'Steam Median Price' = MEDIAN ( Steam_Games[Price] )
+			formatString: $0.00
+			displayFolder: 4 Steam
+
+		/// Share of games priced at zero.
+		measure 'Steam Free-to-Play Share' = DIVIDE ( CALCULATE ( COUNTROWS ( Steam_Games ), Steam_Games[Price] = 0 ), COUNTROWS ( Steam_Games ) )
+			formatString: 0.0%
+			displayFolder: 4 Steam
+
+		column Placeholder
+			dataType: int64
+			isHidden
+			isNameInferred
+			summarizeBy: none
+			sourceColumn: [Placeholder]
+
+		partition _Measures = calculated
+			mode: import
+			source = ROW ( "Placeholder", 0 )

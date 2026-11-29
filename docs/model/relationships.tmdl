@@ -1,0 +1,23 @@
+createOrReplace
+
+	relationship Global_Week_to_Date
+		fromColumn: Netflix_Global.Week
+		toColumn: Dim_Date.Date
+
+	relationship Country_Week_to_Date
+		fromColumn: Netflix_Country.Week
+		toColumn: Dim_Date.Date
+
+	relationship Steam_Release_to_Date
+		fromColumn: Steam_Games.'Release date'
+		toColumn: Dim_Date.Date
+
+	relationship TitleGenre_to_DimTitle
+		crossFilteringBehavior: bothDirections
+		fromColumn: Title_Genre.'Title Key'
+		toColumn: Dim_Title.'Title Key'
+
+	relationship SteamGenre_to_SteamGames
+		crossFilteringBehavior: bothDirections
+		fromColumn: Steam_Genre.AppID
+		toColumn: Steam_Games.AppID

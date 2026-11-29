@@ -1,0 +1,122 @@
+{
+ "Netflix_Global": {
+  "steps": [
+   [
+    "Source / Promoted Headers",
+    11240
+   ],
+   [
+    "Replaced N/A with null (5793 cells)",
+    11240
+   ],
+   [
+    "Changed Type",
+    11240
+   ],
+   [
+    "Filtered Study Period",
+    9400
+   ],
+   [
+    "Removed Duplicates (0 removed)",
+    9400
+   ]
+  ],
+  "final": 9400,
+  "weeks": 235,
+  "hours": 168363920000,
+  "views_rows": 9400,
+  "titles": 3010
+ },
+ "Netflix_Country": {
+  "steps": [
+   [
+    "Source / Promoted Headers",
+    523360
+   ],
+   [
+    "Replaced N/A with null (267701 cells)",
+    523360
+   ],
+   [
+    "Filtered Study Period",
+    437800
+   ],
+   [
+    "Removed Duplicates (0 removed)",
+    437800
+   ]
+  ],
+  "final": 437800,
+  "countries": 94,
+  "titles": 10686
+ },
+ "Dim_Title_rows": 10705,
+ "Netflix_Catalogue": {
+  "steps": [
+   [
+    "Source / Promoted Headers",
+    8807
+   ],
+   [
+    "Fixed Rating/Duration Shift (3 rows)",
+    8807
+   ],
+   [
+    "Removed Duplicate Keys (6 removed)",
+    8801
+   ]
+  ],
+  "final": 8801
+ },
+ "Steam_Games": {
+  "steps": [
+   [
+    "Source (40 columns)",
+    125856
+   ],
+   [
+    "Removed Faulty Header Row",
+    125855
+   ],
+   [
+    "Applied Corrected Headers",
+    125855
+   ],
+   [
+    "Removed Rows with Type Errors (0)",
+    125855
+   ],
+   [
+    "Filtered Valid Released Games (3317 removed: blank name or released after 31 Dec 2025)",
+    122538
+   ],
+   [
+    "Removed Duplicate AppIDs (0)",
+    122538
+   ]
+  ],
+  "final": 122538,
+  "in_period": 77919,
+  "free": 26197
+ },
+ "Steam_Genre": {
+  "final": 329101,
+  "distinct": 33,
+  "games_without_genre": 8412
+ },
+ "IMDb": {
+  "types": 1364501,
+  "nonadult": 1351615,
+  "genres_N_in_kept": 127247,
+  "rated": 560347,
+  "best_per_key": 500980,
+  "dim_title": 10705,
+  "matched": 8848,
+  "match_pct": 82.7,
+  "hours_weighted_pct": 94.5,
+  "global_titles": 3010,
+  "global_matched_pct": 89.2,
+  "title_genre_rows": 22972
+ }
+}

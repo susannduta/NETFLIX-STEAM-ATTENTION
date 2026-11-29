@@ -1,0 +1,49 @@
+{
+ "Total Hours Viewed": 168363920000,
+ "Total Views": 25647800000,
+ "Titles Charted": 3010,
+ "Hours per Title": 55934857.14285714,
+ "No.1 Weeks": 940,
+ "Non-English Share of Hours": 0.37533261283058744,
+ "Avg Weeks in Top 10": 2.7654485049833886,
+ "Countries Reached": 94,
+ "Avg Country Reach per Title": 14.070466030320045,
+ "Country Chart Entries": 437800,
+ "Rank Points": 2407900,
+ "Hours by year": {
+  "2021": 20289090000,
+  "2022": 42418810000,
+  "2023": 35378120000,
+  "2024": 33368800000,
+  "2025": 36909100000
+ },
+ "Hours YoY % by year": {
+  "2022": 1.0907201850846933,
+  "2023": -0.1659803752156178,
+  "2024": -0.05679555612338926,
+  "2025": 0.10609611373498598
+ },
+ "Non-English share by year": {
+  "2021": 0.4079527470182251,
+  "2022": 0.32012519917461146,
+  "2023": 0.38710225416161176,
+  "2024": 0.38135623696387044,
+  "2025": 0.4041225605609457
+ },
+ "Hours 2025 YTD to 30 Jun": 18063000000,
+ "Hours last 28 days to 31 Dec 2025": 3375200000,
+ "Steam Games Released": 122538,
+ "Steam Positive Review Ratio": 0.8606338395917845,
+ "Steam Estimated Owners": 10512020000.0,
+ "Steam Median Price": 2.24,
+ "Steam Free-to-Play Share": 0.21378674370399386,
+ "Steam releases YoY % by year": {
+  "2021": 0.25704225352112675,
+  "2022": 0.11032800216860938,
+  "2023": 0.18798828125,
+  "2024": 0.3723112755171941,
+  "2025": 0.24659312134977288
+ },
+ "Steam (study period) games": 77919,
+ "Steam (study period) positive ratio": 0.8395897755383847
+}

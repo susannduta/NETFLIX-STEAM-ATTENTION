@@ -1,0 +1,17 @@
+# Raw data: too large for GitHub; IMDb licence forbids redistribution
+Streaming/
+*.tsv
+*.tsv.gz
+*.csv
+*.json.gz
+games.json
+
+# Power BI local caches
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf
+*.pbix.bak
+
+# OS clutter
+Thumbs.db
+desktop.ini
+~$*

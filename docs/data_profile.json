@@ -1,0 +1,450 @@
+{
+ "netflix": {
+  "all-weeks-global": {
+   "rows": 11240,
+   "columns": 9,
+   "dtypes": {
+    "week": "object",
+    "category": "object",
+    "weekly_rank": "int64",
+    "show_title": "object",
+    "season_title": "object",
+    "weekly_hours_viewed": "int64",
+    "runtime": "float64",
+    "weekly_views": "float64",
+    "cumulative_weeks_in_top_10": "int64"
+   },
+   "nulls": {
+    "week": 0,
+    "category": 0,
+    "weekly_rank": 0,
+    "show_title": 0,
+    "season_title": 5793,
+    "weekly_hours_viewed": 0,
+    "runtime": 4080,
+    "weekly_views": 4080,
+    "cumulative_weeks_in_top_10": 0
+   },
+   "distinct": {
+    "week": 281,
+    "category": 4,
+    "weekly_rank": 10,
+    "show_title": 3585,
+    "season_title": 1731,
+    "weekly_hours_viewed": 3002,
+    "runtime": 619,
+    "weekly_views": 319,
+    "cumulative_weeks_in_top_10": 69
+   },
+   "duplicate_full_rows": 0,
+   "duplicate_keys": 0,
+   "key": [
+    "week",
+    "category",
+    "weekly_rank"
+   ],
+   "date_min": "2021-07-04",
+   "date_max": "2026-11-15",
+   "rows_in_study_period": 9400,
+   "numeric_summary": {
+    "weekly_rank": {
+     "count": 11240.0,
+     "mean": 5.5,
+     "std": 2.8724091023167575,
+     "min": 1.0,
+     "25%": 3.0,
+     "50%": 5.5,
+     "75%": 8.0,
+     "max": 10.0
+    },
+    "weekly_hours_viewed": {
+     "count": 11240.0,
+     "mean": 17573809.608540926,
+     "std": 24932710.37650735,
+     "min": 700000.0,
+     "25%": 5700000.0,
+     "50%": 10565000.0,
+     "75%": 20200000.0,
+     "max": 571760000.0
+    },
+    "runtime": {
+     "count": 7160.0,
+     "mean": 3.717164315642458,
+     "std": 3.1656660384758197,
+     "min": 0.0,
+     "25%": 1.7,
+     "50%": 2.2167,
+     "75%": 5.2167,
+     "max": 47.5833
+    },
+    "weekly_views": {
+     "count": 7160.0,
+     "mean": 4718365.92178771,
+     "std": 5418804.913802654,
+     "min": 600000.0,
+     "25%": 1900000.0,
+     "50%": 3100000.0,
+     "75%": 5200000.0,
+     "max": 68000000.0
+    },
+    "cumulative_weeks_in_top_10": {
+     "count": 11240.0,
+     "mean": 3.323843416370107,
+     "std": 4.497423508976597,
+     "min": 1.0,
+     "25%": 1.0,
+     "50%": 2.0,
+     "75%": 4.0,
+     "max": 69.0
+    }
+   },
+   "category_values": {
+    "Films (English)": 2810,
+    "Films (Non-English)": 2810,
+    "TV (English)": 2810,
+    "TV (Non-English)": 2810
+   }
+  },
+  "all-weeks-countries": {
+   "rows": 523360,
+   "columns": 8,
+   "dtypes": {
+    "country_name": "object",
+    "country_iso2": "object",
+    "week": "object",
+    "category": "object",
+    "weekly_rank": "int64",
+    "show_title": "object",
+    "season_title": "object",
+    "cumulative_weeks_in_top_10": "int64"
+   },
+   "nulls": {
+    "country_name": 0,
+    "country_iso2": 0,
+    "week": 0,
+    "category": 0,
+    "weekly_rank": 0,
+    "show_title": 0,
+    "season_title": 267701,
+    "cumulative_weeks_in_top_10": 0
+   },
+   "distinct": {
+    "country_name": 94,
+    "country_iso2": 94,
+    "week": 281,
+    "category": 2,
+    "weekly_rank": 10,
+    "show_title": 12469,
+    "season_title": 4895,
+    "cumulative_weeks_in_top_10": 134
+   },
+   "duplicate_full_rows": 0,
+   "duplicate_keys": 0,
+   "key": [
+    "country_iso2",
+    "week",
+    "category",
+    "weekly_rank"
+   ],
+   "date_min": "2021-07-04",
+   "date_max": "2026-11-15",
+   "rows_in_study_period": 437800,
+   "numeric_summary": {
+    "weekly_rank": {
+     "count": 523360.0,
+     "mean": 5.5,
+     "std": 2.8722840673509458,
+     "min": 1.0,
+     "25%": 3.0,
+     "50%": 5.5,
+     "75%": 8.0,
+     "max": 10.0
+    },
+    "cumulative_weeks_in_top_10": {
+     "count": 523360.0,
+     "mean": 3.404121446040966,
+     "std": 6.030240603062309,
+     "min": 1.0,
+     "25%": 1.0,
+     "50%": 2.0,
+     "75%": 3.0,
+     "max": 134.0
+    }
+   },
+   "category_values": {
+    "Films": 261680,
+    "TV": 261680
+   },
+   "countries": 94
+  },
+  "netflix_titles": {
+   "rows": 8807,
+   "columns": 12,
+   "dtypes": {
+    "show_id": "object",
+    "type": "object",
+    "title": "object",
+    "director": "object",
+    "cast": "object",
+    "country": "object",
+    "date_added": "object",
+    "release_year": "int64",
+    "rating": "object",
+    "duration": "object",
+    "listed_in": "object",
+    "description": "object"
+   },
+   "nulls": {
+    "show_id": 0,
+    "type": 0,
+    "title": 0,
+    "director": 2634,
+    "cast": 825,
+    "country": 831,
+    "date_added": 10,
+    "release_year": 0,
+    "rating": 4,
+    "duration": 3,
+    "listed_in": 0,
+    "description": 0
+   },
+   "distinct": {
+    "show_id": 8807,
+    "type": 2,
+    "title": 8807,
+    "director": 4528,
+    "cast": 7692,
+    "country": 748,
+    "date_added": 1767,
+    "release_year": 74,
+    "rating": 17,
+    "duration": 220,
+    "listed_in": 514,
+    "description": 8775
+   },
+   "duplicate_full_rows": 0,
+   "duplicate_keys": 0,
+   "key": [
+    "show_id"
+   ],
+   "numeric_summary": {
+    "release_year": {
+     "count": 8807.0,
+     "mean": 2014.1801975701146,
+     "std": 8.819312130833966,
+     "min": 1925.0,
+     "25%": 2013.0,
+     "50%": 2017.0,
+     "75%": 2019.0,
+     "max": 2021.0
+    }
+   },
+   "type_values": {
+    "Movie": 6131,
+    "TV Show": 2676
+   },
+   "date_added_min": "2008-01-01",
+   "date_added_max": "2021-09-25",
+   "release_year_min": 1925,
+   "release_year_max": 2021,
+   "rating_values": {
+    "TV-MA": 3207,
+    "TV-14": 2160,
+    "TV-PG": 863,
+    "R": 799,
+    "PG-13": 490,
+    "TV-Y7": 334,
+    "TV-Y": 307,
+    "PG": 287,
+    "TV-G": 220,
+    "NR": 80,
+    "G": 41,
+    "TV-Y7-FV": 6,
+    "NC-17": 3,
+    "UR": 3,
+    "74 min": 1,
+    "84 min": 1,
+    "66 min": 1
+   }
+  }
+ },
+ "games": {
+  "header_columns": 39,
+  "data_columns": 40,
+  "rows": 125855,
+  "nulls": {
+   "AppID": 0,
+   "Name": 1,
+   "Release date": 0,
+   "Estimated owners": 0,
+   "Peak CCU": 0,
+   "Required age": 0,
+   "Price": 0,
+   "Discount": 0,
+   "DLC count": 0,
+   "Supported languages": 0,
+   "Full audio languages": 0,
+   "Website": 75335,
+   "Support url": 70537,
+   "Support email": 22619,
+   "Windows": 0,
+   "Mac": 0,
+   "Linux": 0,
+   "Metacritic score": 0,
+   "Metacritic url": 121597,
+   "User score": 0,
+   "Positive": 0,
+   "Negative": 0,
+   "Score rank": 125815,
+   "Achievements": 0,
+   "Recommendations": 0,
+   "Average playtime forever": 0,
+   "Average playtime two weeks": 0,
+   "Median playtime forever": 0,
+   "Median playtime two weeks": 0,
+   "Developers": 8448,
+   "Publishers": 8918,
+   "Categories": 8966,
+   "Genres": 8423,
+   "Tags": 42502
+  },
+  "duplicate_keys": 0,
+  "release_min": "1997-06-30",
+  "release_max": "2026-12-01",
+  "release_unparsed": 0,
+  "released_in_study_period": 77919,
+  "genres": {
+   "Indie": 82884,
+   "Casual": 51677,
+   "Action": 47344,
+   "Adventure": 46293,
+   "Simulation": 24912,
+   "Strategy": 23058,
+   "RPG": 21577,
+   "Free To Play": 12605,
+   "Early Access": 11572,
+   "Sports": 4971,
+   "Racing": 4169,
+   "Massively Multiplayer": 2596,
+   "Utilities": 1091,
+   "Design & Illustration": 584,
+   "Animation & Modeling": 484,
+   "Education": 464,
+   "Violent": 414,
+   "Video Production": 340,
+   "Game Development": 323,
+   "Gore": 257,
+   "Audio Production": 229,
+   "Software Training": 222,
+   "Photo Editing": 183,
+   "Web Publishing": 113,
+   "Nudity": 94,
+   "Sexual Content": 88,
+   "Accounting": 32,
+   "Movie": 2,
+   "Documentary": 1,
+   "Episodic": 1,
+   "Short": 1,
+   "Tutorial": 1,
+   "360 Video": 1
+  },
+  "owners": {
+   "0 - 20000": 75705,
+   "0 - 0": 24579,
+   "20000 - 50000": 11397,
+   "50000 - 100000": 5355,
+   "100000 - 200000": 3454,
+   "200000 - 500000": 2856,
+   "500000 - 1000000": 1155,
+   "1000000 - 2000000": 729,
+   "2000000 - 5000000": 405,
+   "5000000 - 10000000": 125,
+   "20000000 - 50000000": 31,
+   "10000000 - 20000000": 51,
+   "100000000 - 200000000": 4,
+   "50000000 - 100000000": 9
+  },
+  "price": {
+   "count": 125855.0,
+   "mean": 4.811174446783998,
+   "std": 12.489329220548283,
+   "min": 0.0,
+   "25%": 0.59,
+   "50%": 2.39,
+   "75%": 5.545,
+   "max": 999.98
+  },
+  "free_games": 26661
+ },
+ "imdb": {
+  "title.basics": {
+   "rows": 12979994,
+   "columns": 9,
+   "nulls": {
+    "tconst": 0,
+    "titleType": 0,
+    "primaryTitle": 0,
+    "originalTitle": 0,
+    "isAdult": 0,
+    "startYear": 1488168,
+    "endYear": 12815264,
+    "runtimeMinutes": 8062775,
+    "genres": 548819
+   },
+   "titleType": {
+    "movie": 761379,
+    "short": 1170293,
+    "video": 333614,
+    "tvMovie": 157119,
+    "tvSeries": 308659,
+    "tvEpisode": 10049061,
+    "tvSpecial": 62950,
+    "tvMiniSeries": 74394,
+    "videoGame": 51396,
+    "tvShort": 11128,
+    "tvPilot": 1
+   },
+   "adult": 419189
+  },
+  "title.ratings": {
+   "rows": 1734008,
+   "columns": 3,
+   "nulls": {
+    "tconst": 0,
+    "averageRating": 0,
+    "numVotes": 0
+   },
+   "duplicate_keys": 0,
+   "averageRating": {
+    "count": 1734008.0,
+    "mean": 6.970922106472404,
+    "std": 1.3937621385875287,
+    "min": 1.0,
+    "25%": 6.2,
+    "50%": 7.2,
+    "75%": 7.9,
+    "max": 10.0
+   },
+   "numVotes": {
+    "count": 1734008.0,
+    "mean": 1039.0270627355815,
+    "std": 18322.500171448446,
+    "min": 5.0,
+    "25%": 12.0,
+    "50%": 26.0,
+    "75%": 101.0,
+    "max": 3266351.0
+   }
+  }
+ },
+ "akas": {
+  "rows": 60512284,
+  "columns": 8,
+  "nulls_profiled": {
+   "titleId": 0,
+   "region": 13015928,
+   "language": 19687810,
+   "types": 40448172
+  }
+ }
+}
