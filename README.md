@@ -97,5 +97,5 @@ See `docs/contribution_record.docx`.
 
 | Member | ID | Role / main tasks |
 |---|---|---|
-| Susan Wanjiru | 673011 | [to be completed] |
-| Olive Mwizerwa | 672200 | [to be completed] |
+| Susan Wanjiru | 673011 | Data profiling, TDL and DAX Measures |
+| Olive Mwizerwa | 672200 | Dashboard, Documentation and Presentation |
