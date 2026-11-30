@@ -97,6 +97,7 @@ docs/powerquery Power Query M for every query
 docs/model      relationships (TMDL), calculated tables (DAX), measures (TMDL)
 docs/scripts    profiling, IMDb pre-extract, measure validation, report-page generator
 screenshots/    week1 … week5 evidence
+datasets/       Games dataset, IMDb, Netflix dataset
 ```
 
 ## Contributors

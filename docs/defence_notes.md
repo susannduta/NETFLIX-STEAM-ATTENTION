@@ -27,9 +27,9 @@ Presentation: 10–12 minutes (slide timings are in the speaker notes), then a 2
 
 **Why is non-English falling in Latin America?** Netflix labels Spanish-language titles as non-English, so the fall means English-language titles gained share there. That is why R4 recommends dubbing English hits.
 
-**How feasible are the recommendations?** They use existing budgets and decisions (acquisition scorecards, the dubbing budget, the release calendar) and can be tracked in this dashboard. R3 and R5 should be piloted first.
+**How feasible are the recommendations?** They use existing budgets and decisions and can be tracked in this dashboard. R3 and R5 should be piloted first.
 
-## Live demo script (2 min)
+## Live demo script
 1. Executive Pulse: set Year = 2024 (33.4bn hours; YoY −5.7%). Clear it.
 2. Right-click Bridgerton in the table → Drill through → Title Details → Back.
 3. Segment & Geography: click Asia to cross-filter; hover over a genre bar for the tooltip page.
