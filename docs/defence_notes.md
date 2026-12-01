@@ -1,6 +1,4 @@
-# Defence notes: likely questions and answers
-
-Presentation: 10–12 minutes , then a 2-minute live demo, then questions.
+# Defence notes
 
 ## Data and preparation
 **Why Netflix Top 10 and not full viewing data?** It is the only public, official, weekly source with hours viewed. We state survivorship as a limitation: only hits are visible.
