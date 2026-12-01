@@ -85,7 +85,7 @@ Screenshots: `screenshots/week1` … `screenshots/week5`.
 - **R6 (Q6):** advise game partners to price in paid tiers ($5–29.99).
 
 ## Limitations
-Top 10 data only (survivorship); 2021 is half a year; views exist only from June 2023; "Non-English" is Netflix's label; IMDb match covers 82.7% of titles (94.5% of hours); genres overlap; Russia left in March 2022; Steam is a snapshot (current prices, cumulative reviews, banded owners). Findings are associations, not causes.
+Top 10 data only; 2021 is half a year; views exist only from June 2023; "Non-English" is Netflix's label; IMDb match covers 82.7% of titles (94.5% of hours); genres overlap; Russia left in March 2022; Steam is a snapshot (current prices, cumulative reviews, banded owners). Findings are associations, not causes.
 
 ## Repository layout
 ```
