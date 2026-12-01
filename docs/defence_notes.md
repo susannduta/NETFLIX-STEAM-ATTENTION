@@ -1,17 +1,17 @@
 # Defence notes: likely questions and answers
 
-Presentation: 10–12 minutes (slide timings are in the speaker notes), then a 2-minute live demo, then questions.
+Presentation: 10–12 minutes , then a 2-minute live demo, then questions.
 
 ## Data and preparation
 **Why Netflix Top 10 and not full viewing data?** It is the only public, official, weekly source with hours viewed. We state survivorship as a limitation: only hits are visible.
 
-**How did you join Netflix to IMDb without IDs?** A custom function normalises titles (case, quotes, dashes, "&", spaces). The key is title + format, and we keep the most-voted IMDb match per key. 82.7% of titles matched, covering 94.5% of hours; unmatched titles keep the genre "Unknown".
+**How did you join Netflix to IMDb without IDs?** A custom function normalises titles. The key is title + format, and we keep the most-voted IMDb match per key. 82.7% of titles matched, covering 94.5% of hours; unmatched titles keep the genre "Unknown".
 
-**Why pre-extract IMDb in Python?** title.basics is 1.1 GB, and 10M of its rows are TV episodes, which can never appear in a Top 10. Removing only those rows (step T00, logged) let refresh finish on a 2 GB-RAM PC. No other filtering is done outside Power Query.
+**Why pre-extract IMDb in Python?** title.basics is 1.1 GB, and 10M of its rows are TV episodes, which can never appear in a Top 10. Removing only those rows let refresh finish on a 2 GB-RAM PC. No other filtering is done outside Power Query.
 
 **Hardest cleaning issue?** Steam's header row lists 39 names for 40 fields, so every column after Price was shifted. We rebuilt the header, and there are 0 conversion errors.
 
-**How do you know the numbers are right?** Every count, total and measure was recomputed in Python from the raw files and matched exactly (e.g. 168,363,920,000 hours). The QA and validation queries are saved inside the .pbix.
+**How do you know the numbers are right?** Every count, total and measure was recomputed in Python from the raw files and matched exactly. The QA and validation queries are saved inside the .pbix.
 
 ## Model and DAX
 **Why a star schema?** Facts hold events at a fixed grain and dimensions filter them in one direction. That is simpler and faster, and it avoids ambiguous filter paths. One date table serves Netflix weeks and Steam release dates.
