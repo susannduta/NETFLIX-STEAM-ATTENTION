@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audience Attention Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE work: a project case file shown to a lecturer, dense and exact
+   IDEA a streaming service's own app: a title page, the project as a five-episode season, tabs as rows
+   PICTURE the hours-by-category chart on the overview; a clickable star-schema drawing on the model tab
+   COLOUR white / near-black ground, ink, signal red #E50914 leading, one quiet slate for second series
+   TYPE Archivo condensed 800 for titles and figures + Inter for text
+   LAYOUT app bar with tabs; overview = finding title over chart (left 60%) and episode list (right); stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5b5b5b,#b3b3b3);--line:light-dark(#e4e4e4,#2a2a2a);--panel:light-dark(#f5f5f5,#1c1c1c);--red:#E50914;--redink:light-dark(#c4060f,#ff4d55);--slate:light-dark(#5a6a85,#8fa0bd);--bar:light-dark(#141414,#0a0a0a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:Archivo,'Arial Narrow',sans-serif;font-stretch:75%;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:850;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);font-weight:800;line-height:1.05;text-wrap:balance}
+h3{font-size:22px;font-weight:750;line-height:1.15}
+p{margin:0}
+.muted{color:var(--soft)}
+.app{position:sticky;top:0;z-index:5;background:var(--bar);color:#f2f2f2;display:flex;gap:20px;align-items:center;padding:0 max(5vw,16px);min-height:60px;flex-wrap:wrap}
+.logo{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:26px;color:var(--red);letter-spacing:.01em;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{flex:none;color:#cfcfcf;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;border-radius:6px;font-size:15px}
+nav a:hover{color:#fff;background:#262626}
+nav a[aria-current=page]{color:#fff;font-weight:600;box-shadow:inset 0 -3px 0 var(--red)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,.ep:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+section[hidden]{display:none}
+.lead{font-size:18px;color:var(--soft);max-width:68ch;margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.figs div{background:var(--bg);padding:14px 16px}
+.fig-n{display:block;font-size:clamp(30px,4vw,40px);font-weight:850;line-height:1}
+.figs small{display:block;color:var(--soft);font-size:13.5px;margin-top:6px}
+.ov{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;margin-top:28px}
+.box{border:1px solid var(--line);border-radius:10px;padding:18px}
+.box>h3{margin-bottom:4px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13.5px Inter,sans-serif;fill:var(--soft)}
+svg .lab{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.eps{display:grid;gap:10px}
+.ep{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.ep:hover{border-color:var(--red)}
+.ep b{font-family:Archivo,sans-serif;font-stretch:70%;font-size:15px;font-weight:800;background:var(--bar);color:#fff;border-radius:6px;display:grid;place-items:center;aspect-ratio:16/10}
+.ep b span{color:var(--red);font-size:28px;line-height:1}
+.ep strong{display:block;font-size:15.5px}
+.ep em{font-style:normal;color:var(--soft);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.st{padding:16px;border-right:1px solid var(--line);position:relative}
+.st:last-child{border-right:0}
+.st .fig-n{font-size:34px}
+.st:nth-child(3){background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.st p{font-size:14px;color:var(--soft);margin-top:4px}
+.st h3{font-size:18px;margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px;align-items:center}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{font:inherit;font-size:16px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 12px;min-height:44px;width:min(320px,100%)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.id{font-weight:700;color:var(--redink);white-space:nowrap}
+.count{font-size:14px;color:var(--soft)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.ba img,.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block;background:var(--panel)}
+.ba p{font-size:14px;color:var(--soft);margin-top:8px}
+.model{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.model .fig{min-height:520px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.node rect{fill:var(--bg);stroke:var(--soft);stroke-width:1.2;cursor:pointer}
+.node.fact rect{stroke:var(--red);stroke-width:2}
+.node.on rect{fill:color-mix(in srgb,var(--red) 14%,var(--bg));stroke:var(--red);stroke-width:2.5}
+.node text{fill:var(--ink);font-weight:600;pointer-events:none}
+.node .sub{fill:var(--soft);font-weight:400;font-size:12.5px}
+.edge{stroke:var(--soft);stroke-width:1.4;fill:none}
+.edge.both{stroke:var(--redink);stroke-dasharray:5 4}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin-top:4px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:14px 0;font-size:14.5px}
+.kv dt{color:var(--soft)}
+.kv dd{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--redink)}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.m{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m h3{font-size:19px}
+.m p{font-size:14.5px;color:var(--soft)}
+pre{margin:0;background:var(--panel);border-radius:8px;padding:10px 12px;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.res{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center}
+.res b{font-variant-numeric:tabular-nums}
+.copy{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;min-height:36px;padding:0 10px;cursor:pointer;margin-left:auto}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:20px}
+.shot{flex:0 0 min(100%,940px);scroll-snap-align:start}
+.shot p{margin-top:10px;font-size:15px}
+.gnav{display:flex;gap:8px;margin-top:12px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:24px}
+.f{border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.f h3{font-size:20px}
+.f>p{font-size:14.5px;color:var(--soft)}
+.rows{display:grid;gap:6px}
+.r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.r span:first-child{text-align:right;color:var(--soft)}
+.r i{display:block;height:14px;background:var(--slate);border-radius:0 3px 3px 0}
+.r i.hi{background:var(--red)}
+.r b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.r.neg i{margin-left:auto;border-radius:3px 0 0 3px}
+.acts{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.lims{display:grid;gap:10px}
+.lims div{border-left:0;background:var(--panel);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.lims b{display:block}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin-top:20px}
+.team div{background:var(--bar);color:#f2f2f2;border-radius:10px;padding:16px}
+.team b{display:block;font-family:Archivo,sans-serif;font-stretch:75%;font-size:22px}
+.team span{color:#b3b3b3;font-size:14px}
+.deliv{columns:2 18em;margin:16px 0 0;padding-left:20px;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+@media(max-width:900px){.ov,.model,.acts{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3){border-right:1px solid var(--line)}.st{border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.app{padding-top:10px;gap:4px}.logo{font-size:22px}nav{flex-basis:100%}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{grid-template-columns:minmax(0,1fr)}.model .fig{min-height:600px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft)}.ms,.fs{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:7.8em minmax(0,1fr) 4.6em}}
+@media(prefers-reduced-motion:no-preference){.grow{transform-origin:bottom;animation:g .6s ease-out both}@keyframes g{from{transform:scaleY(0)}}}
+</style>
+</head>
+<body>
+<header class="app">
+  <span class="logo">AUDIENCE ATTENTION</span>
+  <nav id="nav" aria-label="Project sections">
+    <a href="#overview">Overview</a><a href="#pipeline">Data &amp; cleaning</a><a href="#model">Data model</a><a href="#measures">DAX measures</a><a href="#dashboard">Dashboard</a><a href="#findings">Findings</a><a href="#actions">Recommendations</a>
+  </nav>
+</header>
+
+<main>
+<section id="v-overview" class="band"><div class="wrap">
+  <h1>What drives audience attention? Non-English TV, South Asia and winter launches</h1>
+  <p class="lead">DSA 3050A Theme 12 group project. A Power BI decision tool built on 235 weeks of Netflix Top 10 data (global and 94 countries), enriched with IMDb and compared with 122,538 Steam games, Jul 2021 – Dec 2025.</p>
+  <div class="figs">
+    <div><span class="fig-n">168.4bn</span><small>Top 10 hours viewed, all reconciled to Python</small></div>
+    <div><span class="fig-n">47</span><small>logged Power Query steps</small></div>
+    <div><span class="fig-n">8</span><small>tables in a star schema</small></div>
+    <div><span class="fig-n">29</span><small>validated DAX measures</small></div>
+    <div><span class="fig-n">51</span><small>visuals on 6 report pages</small></div>
+    <div><span class="fig-n">7 + 6</span><small>findings and recommendations</small></div>
+  </div>
+  <div class="ov">
+    <div class="box">
+      <h3>Non-English TV gained share as viewing recovered</h3>
+      <p class="muted" style="font-size:14px">Global Top 10 hours viewed by category, bn (2021 = Jul–Dec)</p>
+      <div class="fig" id="chart" style="min-height:330px"><svg role="img" aria-label="Stacked columns of hours viewed by category for 2021 to 2025"></svg></div>
+      <div class="legend" id="leg"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">The project in five episodes</h3>
+      <div class="eps" id="eps"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-pipeline" class="band" hidden><div class="wrap">
+  <h2>From 13 million raw rows to a validated model in 47 logged steps</h2>
+  <p class="lead">Every transformation is recorded with the reason and the row counts before and after. Counts and totals were recomputed in Python and matched exactly.</p>
+  <div class="flow">
+    <div class="st"><span class="fig-n">6</span><h3>Sources</h3><p>Netflix global and country, catalogue, IMDb, Steam, UN M49</p></div>
+    <div class="st"><span class="fig-n">2.93m</span><h3>IMDb pre-extract</h3><p>10.0m TV-episode rows removed in Python (T00)</p></div>
+    <div class="st"><span class="fig-n">47</span><h3>Power Query</h3><p>Parameters, a title function, cleaning, keys</p></div>
+    <div class="st"><span class="fig-n">8</span><h3>Model</h3><p>3 facts, 3 dimensions, 2 bridges</p></div>
+    <div class="st"><span class="fig-n">29</span><h3>DAX</h3><p>KPIs, time intelligence, shares</p></div>
+    <div class="st"><span class="fig-n">0</span><h3>Mismatches</h3><p>DAX vs Python on every check</p></div>
+  </div>
+  <div class="tools" id="qchips"><input type="search" id="q" placeholder="Search steps, e.g. duplicates" aria-label="Search transformation steps"></div>
+  <p class="count" id="qcount"></p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>Query</th><th>Transformation</th><th>Why</th><th>Rows / effect</th></tr></thead><tbody id="steps"></tbody></table></div>
+  <div class="ba">
+    <div><img src="img/w1.jpg" alt="Steam file before cleaning: the Genres column shows numbers because the header is shifted" loading="lazy"><p><b>Before:</b> Steam’s header listed 39 names for 40 fields, so every column after Price was shifted.</p></div>
+    <div><img src="img/w2.jpg" alt="Power Query applied steps for Steam_Games after the header fix" loading="lazy"><p><b>After:</b> the header rebuilt with 40 names (T40), with 0 conversion errors.</p></div>
+  </div>
+</div></section>
+
+<section id="v-model" class="band" hidden><div class="wrap">
+  <h2>A constellation schema: three fact tables share one calendar</h2>
+  <p class="lead">Select a table to see its grain, key and purpose. Solid lines filter one way, from dimension to fact; dashed red lines are the two bidirectional genre bridges.</p>
+  <div class="model">
+    <div class="fig" id="schema"><svg role="img" aria-label="Star schema diagram of the eight model tables and their relationships"></svg></div>
+    <div class="card" id="detail" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="v-measures" class="band" hidden><div class="wrap">
+  <h2>29 DAX measures, each checked against an independent Python result</h2>
+  <div class="tools" id="mchips"><input type="search" id="mq" placeholder="Search measures, e.g. YoY" aria-label="Search measures"></div>
+  <p class="count" id="mcount"></p>
+  <div class="ms" id="ms"></div>
+</div></section>
+
+<section id="v-dashboard" class="band" hidden><div class="wrap">
+  <h2>Four report pages from situation to action, plus drill-through and a tooltip</h2>
+  <p class="lead">Synced Year, Format and Region slicers, cross-filtering, right-click drill-through to Title Details, a report-page tooltip, and navigation buttons. Use the arrow keys or the buttons to browse.</p>
+  <div class="gal" id="gal" tabindex="0" aria-label="Dashboard screenshots"></div>
+  <div class="gnav"><button class="chip" id="prev">Previous</button><button class="chip" id="next">Next</button><span class="count" id="gpos" style="align-self:center"></span></div>
+</div></section>
+
+<section id="v-findings" class="band" hidden><div class="wrap">
+  <h2>Seven findings, each tied to a question and a report page</h2>
+  <p class="lead">Associations, not causes: the data covers Top 10 charts only. Values come from a saved DAX evidence query.</p>
+  <div class="fs" id="fs"></div>
+</div></section>
+
+<section id="v-actions" class="band" hidden><div class="wrap">
+  <h2>Six actions for the content team, and what the evidence cannot say</h2>
+  <div class="acts">
+    <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Decision</th><th>Action</th><th>KPI to monitor</th></tr></thead><tbody id="recs"></tbody></table></div>
+    <div class="lims" id="lims"></div>
+  </div>
+  <h3 style="margin-top:36px">Team and deliverables</h3>
+  <div class="team"><div><b>Susan Wanjiru</b><span>Student ID 673011</span></div><div><b>Olive Mwizerwa</b><span>Student ID 672200</span></div></div>
+  <ul class="deliv">
+    <li>Power BI file: powerbi/streamlined.pbix</li><li>Final report (Word and PDF, 13 pages + appendices)</li><li>PowerPoint, 14 slides with speaker notes</li><li>Weekly reports, weeks 1–5</li><li>Transformation log, 47 steps</li><li>DAX catalogue, 29 measures</li><li>Data model, data dictionary, QA summary</li><li>Screenshots, weeks 1–5</li><li>Contribution record and defence notes</li><li>README and GitHub upload guide</li>
+  </ul>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Sources: Netflix Top 10 (Tudum), IMDb Non-Commercial Datasets (information courtesy of IMDb, used with permission), Netflix catalogue and Steam Games Dataset (Kaggle), UN M49. Public, aggregated data; no personal data.</div></footer>
+
+<script type="application/json" id="data">{"steps": [{"id": "T00", "q": "IMDb title.basics (pre-step)", "step": "docs/scripts/extract_imdb_no_episodes.py", "op": "Pre-extraction for performance: drop tvEpisode rows only", "why": "10.0M episode rows can never appear in a Netflix Top 10, and loading the full 1.1 GB file exhausted Power Query memory on the project PC. All other rows are kept raw, so the cleaning remains in Power Query.", "rows": "12,979,994 -> 2,930,933 (10,049,061 episodes removed); output checked by MD5"}, {"id": "T01", "q": "pDataFolder, pStudyStart, pStudyEnd", "step": "(parameters)", "op": "Parameterise source path and study window", "why": "One place to change the data folder or study period; makes the file reproducible on another computer (README instructions).", "rows": "3 parameters (not loaded); used by all source queries"}, {"id": "T02", "q": "fnNormalizeTitle", "step": "(custom function)", "op": "Custom function: normalise titles", "why": "Netflix and IMDb spell the same title differently (case, curly quotes, dashes, '&', double spaces). A single reusable function keeps matching rules consistent.", "rows": "Used in 4 queries"}, {"id": "T03", "q": "Netflix_Global", "step": "Source", "op": "Re-import with QuoteStyle.Csv and parameterised path", "why": "Original import used QuoteStyle.None and a hard-coded path; CSV quoting protects titles containing commas.", "rows": "11,240 rows"}, {"id": "T04", "q": "Netflix_Global", "step": "Replaced N/A with null", "op": "Replace values (text 'N/A' -> null)", "why": "Films carry the literal text 'N/A' in season_title; treated as a real value it would appear as a 'season' in visuals and counts.", "rows": "5,793 cells"}, {"id": "T05", "q": "Netflix_Global", "step": "Trimmed Text", "op": "Trim text columns", "why": "Removes stray spaces that would split one category/title into two.", "rows": "3 columns"}, {"id": "T06", "q": "Netflix_Global", "step": "Changed Type", "op": "Set data types with en-US locale", "why": "Explicit locale avoids decimal/date mis-parsing on machines with other regional settings (runtime '1.6833').", "rows": "6 columns typed"}, {"id": "T07", "q": "Netflix_Global", "step": "Filtered Study Period", "op": "Filter rows: week between pStudyStart and pStudyEnd", "why": "Analysis window is Jul 2021 - Dec 2025; later weeks (to Nov 2026) are out of scope.", "rows": "11,240 -> 9,400"}, {"id": "T08", "q": "Netflix_Global", "step": "Removed Duplicates", "op": "Remove duplicates on grain (week, category, rank)", "why": "Enforces the fact-table grain: exactly one title per rank per category per week.", "rows": "9,400 -> 9,400 (0 duplicates)"}, {"id": "T09", "q": "Netflix_Global", "step": "Added Format / Added Language", "op": "Conditional columns split from 'category'", "why": "'Films (Non-English)' mixes two attributes; separating Format and Language lets each be sliced independently (Q1, Q3).", "rows": "2 new columns"}, {"id": "T10", "q": "Netflix_Global", "step": "Added Metric Era", "op": "Conditional column flagging methodology change", "why": "Netflix published views only from 18 Jun 2023 and switched ranking metric; the flag stops invalid before/after comparisons.", "rows": "1 new column"}, {"id": "T11", "q": "Netflix_Global", "step": "Added Title Key", "op": "Custom column: normalised title + format", "why": "Surrogate key linking facts to Dim_Title and to IMDb; format is included because a film and a series can share a name.", "rows": "3,010 distinct titles"}, {"id": "T12", "q": "Netflix_Global", "step": "Renamed Columns", "op": "Rename to business-friendly names", "why": "Readable field names in the report (e.g., 'Hours Viewed').", "rows": "9 columns"}, {"id": "T13", "q": "Netflix_Country", "step": "Replaced N/A with null", "op": "Replace values", "why": "Same 'N/A' issue as T04.", "rows": "267,701 cells"}, {"id": "T14", "q": "Netflix_Country", "step": "Filtered Study Period", "op": "Filter rows", "why": "Study window.", "rows": "523,360 -> 437,800"}, {"id": "T15", "q": "Netflix_Country", "step": "Removed Duplicates", "op": "Remove duplicates on grain (country, week, category, rank)", "why": "Grain integrity check.", "rows": "437,800 -> 437,800 (0 duplicates)"}, {"id": "T16", "q": "Netflix_Country", "step": "Standardised Format", "op": "Standardise category values", "why": "'Films' here vs 'Films (English)' in the global file; both standardised to Film/TV so one Format slicer works across tables.", "rows": "1 new column"}, {"id": "T17", "q": "Netflix_Country", "step": "Added Rank Points", "op": "Custom column 11 - rank", "why": "Country files have no viewing hours; rank points (rank 1 = 10 points) give a volume-free popularity measure for countries (Q3).", "rows": "1 new column"}, {"id": "T18", "q": "Netflix_Country", "step": "Removed Columns", "op": "Remove country_name and category", "why": "Country name moves to Dim_Country (normalisation); category replaced by Format. Saves ~438k text values.", "rows": "8 -> 9 columns after additions"}, {"id": "T19", "q": "Dim_Country", "step": "Removed Duplicates", "op": "Distinct countries from raw file", "why": "Builds the country dimension (one row per ISO2).", "rows": "523,360 -> 94"}, {"id": "T20", "q": "Dim_Country", "step": "Merged UN Regions", "op": "Merge with UN M49 reference table", "why": "Adds Region and Sub-region for geographic comparison, using the UN grouping Netflix itself uses.", "rows": "94 of 94 matched (0 'Unassigned')"}, {"id": "T21", "q": "Dim_Country", "step": "Added Market Note", "op": "Conditional column", "why": "Russia has data only to Feb 2022 (Netflix exit); flagged so its low counts are not misread.", "rows": "1 country flagged"}, {"id": "T22", "q": "Netflix_Catalogue", "step": "Removed Unused Columns", "op": "Remove director, cast, description", "why": "Long free text not needed for the questions; reduces size and privacy surface.", "rows": "12 -> 9 columns"}, {"id": "T23", "q": "Netflix_Catalogue", "step": "Fixed Rating/Duration Shift", "op": "Row-level correction", "why": "3 rows hold a duration ('74 min') in the rating column; moved back to duration.", "rows": "3 rows"}, {"id": "T24", "q": "Netflix_Catalogue", "step": "Parsed Date Added", "op": "Parse 'September 25, 2021' text to date", "why": "Text dates with leading spaces failed default typing.", "rows": "8,797 parsed; 10 blank -> null"}, {"id": "T25", "q": "Netflix_Catalogue", "step": "Added Audience Group", "op": "Map maturity rating to audience group", "why": "Turns 14 rating codes into 4 audience segments (Kids, Family & Teens, Adults, Not rated) for the 'audience groups' question.", "rows": "1 new column"}, {"id": "T26", "q": "Netflix_Catalogue", "step": "Removed Duplicate Keys", "op": "Sort latest first + remove duplicate Title Keys", "why": "Keeps one catalogue entry per title so the merge into Dim_Title cannot duplicate rows.", "rows": "8,807 -> 8,801"}, {"id": "T27", "q": "IMDb_Titles", "step": "Removed Unused Columns", "op": "Keep 7 of 9 columns", "why": "originalTitle/endYear not used.", "rows": "9 -> 7 columns"}, {"id": "T28", "q": "IMDb_Titles", "step": "Filtered Film and TV Types", "op": "Filter rows by titleType", "why": "Removes shorts (1.17M), videos and video games that can never appear in a Netflix Top 10 (TV episodes already removed in T00).", "rows": "2,930,933 -> 1,364,501"}, {"id": "T29", "q": "IMDb_Titles", "step": "Filtered Non-Adult", "op": "Filter rows isAdult = 0", "why": "Adult titles are outside Netflix's catalogue and the project's scope.", "rows": "1,364,501 -> 1,351,615"}, {"id": "T30", "q": "IMDb_Titles", "step": "Replaced \\N with null", "op": "Replace IMDb missing-value code", "why": "IMDb writes missing values as the text '\\N', which Power BI profiles as 0% empty (screenshot W1-06).", "rows": "startYear, runtimeMinutes, genres"}, {"id": "T31", "q": "IMDb_Titles", "step": "NetflixKeys / Kept Titles Seen on Netflix", "op": "Semi-join (inner merge) on Title Key with distinct Netflix keys", "why": "Only IMDb titles whose name appears in a Netflix Top 10 can match. Filtering before the 1.7M-row ratings merge cut memory use enough for the load to complete.", "rows": "2,930,933-row extract -> titles whose name appears on Netflix"}, {"id": "T32", "q": "IMDb_Titles", "step": "Merged Ratings (rated only)", "op": "Inner join with stg_IMDb_Ratings", "why": "Adds rating and votes; unrated titles have no votes and effectively never chart.", "rows": "matched candidates -> rated only"}, {"id": "T33", "q": "IMDb_Titles", "step": "Kept Most-Voted per Key", "op": "Group by Title Key, keep max numVotes", "why": "Same-name titles (remakes) would duplicate matches; the most-voted is the most likely Netflix title.", "rows": "one row per matched Title Key (8,850)"}, {"id": "T34", "q": "title akas", "step": "(query deleted)", "op": "Exclude dataset", "why": "60.5M rows of alternate titles; not required at the achieved match rate. Kept in the file, not loaded.", "rows": "60,512,284 rows; removed from the file"}, {"id": "T35", "q": "Dim_Title", "step": "Removed Duplicate Keys", "op": "Append global + country titles, distinct", "why": "Single title dimension shared by both Netflix fact tables.", "rows": "10,705 titles"}, {"id": "T36", "q": "Dim_Title", "step": "Labelled Local-Only Titles", "op": "Replace null language", "why": "Titles that charted only in country lists have no global language category; labelled instead of left blank.", "rows": "Language filled for all"}, {"id": "T37", "q": "Dim_Title", "step": "Merged IMDb", "op": "Left join on Title Key", "why": "Enriches each Netflix title with genre, release year and rating.", "rows": "8,850 of 10,705 matched (82.7%); 94.5% of hours"}, {"id": "T38", "q": "Dim_Title", "step": "Added Match Status / Rating Band", "op": "Conditional columns", "why": "Makes the match rate visible in the report and groups ratings into bands for comparison (Q5).", "rows": "2 new columns"}, {"id": "T39", "q": "Dim_Title", "step": "Merged Catalogue", "op": "Left join to Netflix_Catalogue", "why": "Adds maturity rating and audience group where the 2021 catalogue covers the title.", "rows": "'Not in catalogue' where absent"}, {"id": "T40", "q": "Steam_Games", "step": "Removed Faulty Header Row / Applied Corrected Headers", "op": "Rebuild header (40 names)", "why": "Header row lists 39 names for 40 fields ('DiscountDLC count'); all columns after Price were shifted (screenshot W1-02).", "rows": "125,856 -> 125,855 (header row removed)"}, {"id": "T41", "q": "Steam_Games", "step": "Removed Unused Columns", "op": "Remove 15 columns", "why": "Long text, URLs, images and two-week playtime are irrelevant to the questions; they dominated file size.", "rows": "40 -> 25 columns"}, {"id": "T42", "q": "Steam_Games", "step": "Replaced Blanks with null", "op": "Replace empty strings", "why": "Empty developer/genre strings should count as missing, not as a category called ''.", "rows": "5 columns"}, {"id": "T43", "q": "Steam_Games", "step": "Changed Type / Removed Rows with Type Errors", "op": "Type 24 columns (en-US), drop error rows", "why": "Correct numeric/date/logical types; any row that fails conversion is removed rather than breaking refresh.", "rows": "125,855 -> 125,855 (0 errors)"}, {"id": "T44", "q": "Steam_Games", "step": "Filtered Valid Released Games", "op": "Filter rows", "why": "Removes games with no name or released after the study end (unreleased/upcoming titles have no engagement data).", "rows": "125,855 -> 122,538"}, {"id": "T45", "q": "Steam_Games", "step": "Removed Duplicate AppIDs", "op": "Remove duplicates on AppID", "why": "Grain: one row per game.", "rows": "122,538 -> 122,538 (0 duplicates)"}, {"id": "T46", "q": "Steam_Games", "step": "Added Owners Midpoint / Price Tier / Total Reviews / Language Count / In Study Period", "op": "Derived columns", "why": "Owner bands ('20000 - 50000') become a numeric midpoint; price tiers and review totals support Q6; language count measures localisation.", "rows": "5 new columns"}], "measures": [{"name": "Total Hours Viewed", "expr": "SUM ( Netflix_Global[Hours Viewed] )", "fmt": "#,0", "folder": "1 Netflix viewing", "desc": "KPI 1. Total hours viewed in the global Top 10 (all four categories). Base measure for viewing volume.", "dax": "168,363,920,000", "py": "168,363,920,000"}, {"name": "Total Views", "expr": "SUM ( Netflix_Global[Views] )", "fmt": "#,0", "folder": "1 Netflix viewing", "desc": "Total views (hours viewed / runtime). Netflix published views only from 18 Jun 2023, so this is blank before that date.", "dax": "25,647,800,000", "py": "25,647,800,000"}, {"name": "Titles Charted", "expr": "DISTINCTCOUNT ( Netflix_Global[Title Key] )", "fmt": "#,0", "folder": "1 Netflix viewing", "desc": "Number of distinct titles (normalised name + format) that appeared in the global Top 10.", "dax": "3,010", "py": "3,010"}, {"name": "Hours per Title", "expr": "DIVIDE ( [Total Hours Viewed], [Titles Charted] )", "fmt": "#,0", "folder": "1 Netflix viewing", "desc": "Average hours viewed per charting title (concentration of attention).", "dax": "55,934,857", "py": "55,934,857"}, {"name": "No.1 Weeks", "expr": "CALCULATE ( COUNTROWS ( Netflix_Global ), Netflix_Global[Weekly Rank] = 1 )", "fmt": "#,0", "folder": "1 Netflix viewing", "desc": "Number of category-weeks a title held rank 1 in the global Top 10.", "dax": "940", "py": "940"}, {"name": "Non-English Share of Hours", "expr": "DIVIDE ( CALCULATE ( [Total Hours Viewed], Netflix_Global[Language] = \"Non-English\" ), CALCULATE ( [Total Hours Viewed], REMOVEFILTERS ( Netflix_Global[Language] ) ) )", "fmt": "0.0%", "folder": "1 Netflix viewing", "desc": "KPI 4. Share of hours from Non-English categories. Denominator ignores only the Language filter, so it respects date, format and genre filters.", "dax": "37.5%", "py": "37.5%"}, {"name": "Avg Weeks in Top 10", "expr": "AVERAGEX ( VALUES ( Netflix_Global[Title Key] ), CALCULATE ( MAX ( Netflix_Global[Cumulative Weeks in Top 10] ) ) )", "fmt": "0.00", "folder": "1 Netflix viewing", "desc": "KPI 2. Staying power: average over titles of the highest cumulative weeks in the global Top 10 reached in the current filter context.", "dax": "2.77", "py": "2.77"}, {"name": "Countries Reached", "expr": "DISTINCTCOUNT ( Netflix_Country[ISO2] )", "fmt": "#,0", "folder": "2 Netflix reach and quality", "desc": "Number of distinct countries with at least one chart entry in the current context.", "dax": "94", "py": "94"}, {"name": "Avg Country Reach per Title", "expr": "AVERAGEX ( VALUES ( Netflix_Country[Title Key] ), CALCULATE ( DISTINCTCOUNT ( Netflix_Country[ISO2] ) ) )", "fmt": "0.0", "folder": "2 Netflix reach and quality", "desc": "KPI 3. Country reach: average number of countries in which each charting title appeared.", "dax": "14.07", "py": "14.07"}, {"name": "Country Chart Entries", "expr": "COUNTROWS ( Netflix_Country )", "fmt": "#,0", "folder": "2 Netflix reach and quality", "desc": "Number of country-level Top 10 slots (country x week x category x rank).", "dax": "437,800", "py": "437,800"}, {"name": "Rank Points", "expr": "SUM ( Netflix_Country[Rank Points] )", "fmt": "#,0", "folder": "2 Netflix reach and quality", "desc": "Volume-free popularity in countries: rank 1 = 10 points ... rank 10 = 1 point.", "dax": "2,407,900", "py": "2,407,900"}, {"name": "Avg IMDb Rating", "expr": "AVERAGEX ( SUMMARIZE ( Netflix_Global, Dim_Title[Title Key], Dim_Title[IMDb Rating] ), Dim_Title[IMDb Rating] )", "fmt": "0.00", "folder": "2 Netflix reach and quality", "desc": "KPI 5. Average IMDb rating of titles that charted globally in the current context (unmatched titles ignored).", "dax": "6.42", "py": "6.42 (6.417)"}, {"name": "IMDb Match Rate", "expr": "DIVIDE ( CALCULATE ( COUNTROWS ( Dim_Title ), Dim_Title[IMDb Match] = \"Matched\" ), COUNTROWS ( Dim_Title ) )", "fmt": "0.0%", "folder": "2 Netflix reach and quality", "desc": "Share of Netflix titles matched to an IMDb record (data-quality indicator shown in the report).", "dax": "82.7%", "py": "82.7% (8,850/10,705)"}, {"name": "Hours Viewed PY", "expr": "CALCULATE ( [Total Hours Viewed], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )", "fmt": "#,0", "folder": "3 Time intelligence", "desc": "Total hours viewed in the same period one year earlier.", "dax": "2025: 33,368,800,000", "py": "33,368,800,000"}, {"name": "Hours Viewed YoY %", "expr": "DIVIDE ( [Total Hours Viewed] - [Hours Viewed PY], [Hours Viewed PY] )", "fmt": "+0.0%;-0.0%;0.0%", "folder": "3 Time intelligence", "desc": "KPI 7. Year-on-year growth in hours viewed. 2022 vs 2021 is inflated because 2021 covers Jul-Dec only.", "dax": "2023: -16.6%; 2025: +10.6%", "py": "-16.6%; +10.6%"}, {"name": "Hours Viewed YTD", "expr": "TOTALYTD ( [Total Hours Viewed], Dim_Date[Date] )", "fmt": "#,0", "folder": "3 Time intelligence", "desc": "Year-to-date hours viewed.", "dax": "to 30 Jun 2025: 18,063,000,000", "py": "18,063,000,000"}, {"name": "Hours Viewed Rolling 4 Weeks", "expr": "CALCULATE ( [Total Hours Viewed], DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -28, DAY ) )", "fmt": "#,0", "folder": "3 Time intelligence", "desc": "Hours viewed in the 28 days ending on the last date in context (four Netflix weeks).", "dax": "to 31 Dec 2025: 3,375,200,000", "py": "3,375,200,000"}, {"name": "Non-English Share YoY (pp)", "expr": "VAR PriorYearShare = CALCULATE ( [Non-English Share of Hours], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ) RETURN IF ( NOT ISBLANK ( PriorYearShare ), [Non-English Share of Hours] - PriorYearShare )", "fmt": "+0.0%;-0.0%;0.0%", "folder": "3 Time intelligence", "desc": "Change in Non-English share versus the same period last year, in percentage points (blank when no prior year).", "dax": "2022: -8.8pp; 2023: +6.7pp; 2021: blank", "py": "-8.8pp; +6.7pp"}, {"name": "Steam Releases YoY %", "expr": "DIVIDE ( [Steam Games Released] - CALCULATE ( [Steam Games Released], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ), CALCULATE ( [Steam Games Released], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) ) )", "fmt": "+0.0%;-0.0%;0.0%", "folder": "3 Time intelligence", "desc": "Year-on-year growth in Steam game releases.", "dax": "2024: +37.2%", "py": "+37.2%"}, {"name": "Steam Games Released", "expr": "COUNTROWS ( Steam_Games )", "fmt": "#,0", "folder": "4 Steam", "desc": "Number of Steam games released (by release date) in the current context.", "dax": "122,538", "py": "122,538"}, {"name": "Steam Positive Review Ratio", "expr": "DIVIDE ( SUM ( Steam_Games[Positive] ), SUM ( Steam_Games[Total Reviews] ) )", "fmt": "0.0%", "folder": "4 Steam", "desc": "KPI 6. Positive reviews / (positive + negative reviews).", "dax": "86.1%", "py": "86.1%"}, {"name": "Steam Estimated Owners", "expr": "SUM ( Steam_Games[Owners (midpoint)] )", "fmt": "#,0", "folder": "4 Steam", "desc": "Sum of owner-band midpoints (SteamSpy estimate); indicative scale only.", "dax": "10,512,020,000", "py": "10,512,020,000"}, {"name": "Steam Median Price", "expr": "MEDIAN ( Steam_Games[Price] )", "fmt": "$0.00", "folder": "4 Steam", "desc": "Median current price in USD (robust to the few very high-priced listings).", "dax": "$2.24", "py": "$2.24"}, {"name": "Steam Free-to-Play Share", "expr": "DIVIDE ( CALCULATE ( COUNTROWS ( Steam_Games ), Steam_Games[Price] = 0 ), COUNTROWS ( Steam_Games ) )", "fmt": "0.0%", "folder": "4 Steam", "desc": "Share of games priced at zero.", "dax": "21.4%", "py": "21.4%"}, {"name": "Non-English Entry Share", "expr": "DIVIDE ( CALCULATE ( [Country Chart Entries], Dim_Title[Language] = \"Non-English\" ), [Country Chart Entries] )", "desc": "Share of country Top 10 slots held by non-English titles.", "dax": "29.3%", "py": "", "folder": "2 Netflix reach and quality"}, {"name": "Local-Only Entry Share", "expr": "DIVIDE ( CALCULATE ( [Country Chart Entries], Dim_Title[Language] = \"Local charts only\" ), [Country Chart Entries] )", "desc": "Share of slots held by titles never in the global Top 10.", "dax": "16%", "py": "", "folder": "2 Netflix reach and quality"}, {"name": "Hours Viewed YoY % (Latest Year)", "expr": "VAR LatestYear = MAX ( Dim_Date[Year] ) RETURN CALCULATE ( [Hours Viewed YoY %], Dim_Date[Year] = LatestYear )", "desc": "Card-safe YoY for the latest selected year.", "dax": "+10.6%", "py": "+10.6%", "folder": "3 Time intelligence"}, {"name": "Avg Weekly Hours", "expr": "DIVIDE ( [Total Hours Viewed], DISTINCTCOUNT ( Netflix_Global[Week] ) )", "desc": "Seasonality corrected for weeks per month.", "dax": "Jan 838,328,333", "py": "Jan 838,328,333", "folder": "1 Netflix viewing"}, {"name": "Non-English Entry Share Change 2022-25 (pp)", "expr": "VAR S2025 = CALCULATE ( [Non-English Entry Share], REMOVEFILTERS ( Dim_Date ), Dim_Date[Year] = 2025 ) VAR S2022 = CALCULATE ( [Non-English Entry Share], REMOVEFILTERS ( Dim_Date ), Dim_Date[Year] = 2022 ) RETURN IF ( NOT ISBLANK ( S2025 ) && NOT ISBLANK ( S2022 ), S2025 - S2022 )", "desc": "Where non-English content gained ground.", "dax": "Asia +7.0 pp", "py": "", "folder": "2 Netflix reach and quality"}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const views=['overview','pipeline','model','measures','dashboard','findings','actions'];
+const route=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'overview';for(const x of views)$('v-'+x).hidden=x!==v;for(const a of $('nav').querySelectorAll('a'))a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(v==='overview')drawChart();if(v==='model')drawSchema();window.scrollTo(0,0)};
+
+// ---- overview chart ----
+const years=['2021','2022','2023','2024','2025'];
+const cats=[['TV (English)','var(--slate)',[7.70,20.16,14.56,13.46,14.91]],['TV (Non-English)','var(--red)',[6.84,9.95,10.28,8.96,11.34]],['Films (English)','color-mix(in srgb,var(--slate) 45%,var(--bg))',[4.32,8.68,7.13,7.18,7.08]],['Films (Non-English)','color-mix(in srgb,var(--red) 40%,var(--bg))',[1.44,3.63,3.41,3.76,3.58]]];
+$('leg').innerHTML=cats.map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('');
+const cs=$('chart').querySelector('svg');
+function drawChart(){const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const m={l:34,r:8,t:24,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,max=45,y=v=>m.t+ih-v/max*ih,bw=iw/years.length*.62;let g='';for(const t of [0,10,20,30,40])g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`;years.forEach((yr,i)=>{const x=m.l+iw/years.length*i+(iw/years.length-bw)/2;let acc=0;for(const c of cats){const v=c[2][i];g+=`<rect class="grow" x="${x}" y="${y(acc+v)}" width="${bw}" height="${y(acc)-y(acc+v)}" fill="${c[1]}"/>`;acc+=v}g+=`<text class="lab" x="${x+bw/2}" y="${y(acc)-7}" text-anchor="middle">${acc.toFixed(1)}</text><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${W<420&&i===0?'2021*':yr}</text>`});cs.innerHTML=g}
+const ro1=new ResizeObserver(drawChart);ro1.observe(cs);
+
+const eps=[['Week 1','Problem and data audit','Proposal, 6 questions, 3 decisions, data dictionary, Python profile','pipeline'],['Week 2','Power Query cleaning','47 logged steps, before/after counts, QA query','pipeline'],['Week 3','Model and DAX','Star schema of 8 tables; 24 measures validated in Python','model'],['Week 4','Interactive report','4 pages, drill-through, tooltip page, synced slicers','dashboard'],['Week 5','Decisions','7 findings, 6 recommendations, limitations, final report','findings']];
+$('eps').innerHTML=eps.map((e,i)=>`<a class="ep" href="#${e[3]}"><b><span>${i+1}</span>EPISODE</b><div><strong>${e[1]}</strong><em>${e[2]}</em></div></a>`).join('');
+
+// ---- pipeline ----
+const qs=['All',...new Set(D.steps.map(s=>s.q.replace(/ \(.*$/,'')))];let qf='All';
+$('qchips').insertAdjacentHTML('afterbegin',qs.map(q=>`<button class="chip" data-q="${esc(q)}" aria-pressed="${q==='All'}">${esc(q)}</button>`).join(''));
+function renderSteps(){const t=$('q').value.toLowerCase();const r=D.steps.filter(s=>(qf==='All'||s.q.startsWith(qf))&&(!t||Object.values(s).join(' ').toLowerCase().includes(t)));$('steps').innerHTML=r.map(s=>`<tr><td class="id">${esc(s.id)}</td><td>${esc(s.q)}</td><td><b>${esc(s.step)}</b><br><span class="muted">${esc(s.op)}</span></td><td>${esc(s.why)}</td><td>${esc(s.rows)}</td></tr>`).join('')||'<tr><td colspan="5">No steps match.</td></tr>';$('qcount').textContent=`${r.length} of ${D.steps.length} steps`}
+$('qchips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qf=b.dataset.q;for(const c of $('qchips').querySelectorAll('[data-q]'))c.setAttribute('aria-pressed',c===b);renderSteps()});
+$('q').addEventListener('input',renderSteps);renderSteps();
+
+// ---- model ----
+const T={
+ Netflix_Global:{t:'fact',x:.66,y:.42,grain:'Category × rank × week',rows:'9,400',key:'Week, Category, Weekly Rank',cols:'Hours Viewed, Views, Runtime, Weekly Rank, Cumulative Weeks in Top 10, Format, Language, Metric Era, Title Key',why:'The only table with viewing volume. Total hours, YoY growth and the non-English share of hours come from here.'},
+ Netflix_Country:{t:'fact',x:.30,y:.47,grain:'Country × format × rank × week',rows:'437,800',key:'ISO2, Week, Format, Weekly Rank',cols:'Rank Points (11 − rank), Cumulative Weeks in Top 10, Title Key, ISO2, Week',why:'Netflix publishes no hours by country, so rank points measure popularity. It answers the geography questions: reach, non-English and local-only entry share.'},
+ Steam_Games:{t:'fact',x:.88,y:.20,grain:'One game',rows:'122,538',key:'AppID',cols:'Price, Price Tier, Positive, Negative, Total Reviews, Owners (midpoint), playtime, DLC count, Release date',why:'The creator-economy comparison (Q6): releases, sentiment and owners by price tier and genre.'},
+ Dim_Date:{t:'dim',x:.48,y:.12,grain:'One calendar day, 1997–2025',rows:'10,592',key:'Date (marked date table)',cols:'Year, Quarter, Month, Month Number, Year Month, Week Ending, In Study Period',why:'Shared by all three facts (Netflix by Week, Steam by Release date). One Year slicer filters both worlds, and time intelligence (PY, YoY, YTD, rolling 4 weeks) works.'},
+ Dim_Title:{t:'dim',x:.48,y:.74,grain:'One Netflix title (normalised name + format)',rows:'10,705',key:'Title Key',cols:'Show Title, Format, Language, IMDb Rating, IMDb Votes, Genres, Release Year, Rating Band, Maturity Rating, Audience Group, IMDb Match',why:'Shared by both Netflix facts. Adds IMDb quality and catalogue attributes the charts lack, which is what makes Q5 possible.'},
+ Dim_Country:{t:'dim',x:.12,y:.22,grain:'One country or territory',rows:'94',key:'ISO2',cols:'Country, Region, Sub-region (UN M49), Market Note',why:'Filters Netflix_Country by region. Names live here once instead of about 438,000 times in the fact table: normalisation.'},
+ Title_Genre:{t:'bridge',x:.18,y:.86,grain:'Title × genre',rows:'22,972',key:'Title Key, Genre',cols:'Title Key, Genre',why:'A title can have up to three IMDb genres. The bridge counts it under each one; bidirectional filtering lets a Genre slicer reach the facts.'},
+ Steam_Genre:{t:'bridge',x:.86,y:.66,grain:'Game × genre',rows:'329,101',key:'AppID, Genre',cols:'AppID, Genre',why:'Same idea for Steam: one row per game per genre, so a genre filter reaches Steam_Games.'}
+};
+const E=[['Dim_Date','Netflix_Global'],['Dim_Date','Netflix_Country'],['Dim_Date','Steam_Games'],['Dim_Country','Netflix_Country'],['Dim_Title','Netflix_Global'],['Dim_Title','Netflix_Country'],['Dim_Title','Title_Genre',1],['Steam_Games','Steam_Genre',1]];
+let sel='Dim_Date';const ss=$('schema').querySelector('svg');
+function drawSchema(){const W=ss.clientWidth,H=ss.clientHeight;if(!W)return;const nar=W<560,nw=nar?Math.min(150,W*.44):Math.min(150,W/4.6),nh=48,N={Dim_Date:[.5,.07],Dim_Country:[.27,.24],Steam_Games:[.73,.24],Netflix_Country:[.27,.45],Steam_Genre:[.73,.45],Netflix_Global:[.73,.66],Dim_Title:[.27,.72],Title_Genre:[.27,.92]},P=n=>{const c=nar?N[n]:[T[n].x,T[n].y];return{x:Math.max(nw/2+6,Math.min(W-nw/2-6,c[0]*W)),y:c[1]*H}};let g='';for(const [a,b,both] of E){const p=P(a),q=P(b);const mx=(p.x+q.x)/2,my=(p.y+q.y)/2;g+=`<path class="edge${both?' both':''}" d="M${p.x} ${p.y}L${q.x} ${q.y}"/>`;const lx=p.x+(q.x-p.x)*.28,ly=p.y+(q.y-p.y)*.28,kx=p.x+(q.x-p.x)*.72,ky=p.y+(q.y-p.y)*.72;g+=`<text class="lab" x="${lx}" y="${ly-4}" text-anchor="middle">1</text><text class="lab" x="${kx}" y="${ky-4}" text-anchor="middle">*</text>`}for(const n in T){const p=P(n),t=T[n];g+=`<g class="node ${t.t}${n===sel?' on':''}" data-n="${n}" tabindex="0" role="button" aria-label="${n}"><rect x="${p.x-nw/2}" y="${p.y-nh/2}" width="${nw}" height="${nh}" rx="8"/><text x="${p.x}" y="${p.y-3}" text-anchor="middle">${n}</text><text class="sub" x="${p.x}" y="${p.y+14}" text-anchor="middle">${t.t} · ${t.rows}</text></g>`}ss.innerHTML=g}
+function detail(){const t=T[sel];$('detail').innerHTML=`<span class="tag">${t.t==='fact'?'Fact table':t.t==='dim'?'Dimension':'Bridge table'}</span><h3>${sel}</h3><dl class="kv"><dt>Grain</dt><dd>${t.grain}</dd><dt>Rows</dt><dd>${t.rows}</dd><dt>Key</dt><dd>${t.key}</dd><dt>Columns</dt><dd>${t.cols}</dd></dl><p>${t.why}</p><p class="muted" style="margin-top:12px;font-size:14px">${E.filter(e=>e.includes(sel)).map(e=>e[0]+' → '+e[1]+(e[2]?' (both directions)':'')).join('<br>')}</p>`}
+const pick=n=>{if(!T[n])return;sel=n;drawSchema();detail()};
+ss.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g)pick(g.dataset.n)});
+ss.addEventListener('keydown',e=>{const g=e.target.closest('[data-n]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.n)}});
+const ro2=new ResizeObserver(drawSchema);ro2.observe(ss);detail();
+
+// ---- measures ----
+const fol=['All',...new Set(D.measures.map(m=>m.folder))];let mf='All';
+$('mchips').insertAdjacentHTML('afterbegin',fol.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${f==='All'}">${esc(f.replace(/^\d /,''))}</button>`).join(''));
+function renderM(){const t=$('mq').value.toLowerCase();const r=D.measures.filter(m=>(mf==='All'||m.folder===mf)&&(!t||(m.name+m.expr+m.desc).toLowerCase().includes(t)));$('ms').innerHTML=r.map((m,i)=>`<article class="m"><span class="tag">${esc(m.folder.replace(/^\d /,''))}</span><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><pre>${esc(m.expr)}</pre><div class="res"><span>DAX <b>${esc(m.dax)}</b></span>${m.py?`<span>Python <b>${esc(m.py)}</b>${m.py===m.dax?' (match)':''}</span>`:''}<button class="copy" data-c="${D.measures.indexOf(m)}">Copy DAX</button></div></article>`).join('')||'<p>No measures match.</p>';$('mcount').textContent=`${r.length} of ${D.measures.length} measures`}
+$('mchips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;mf=b.dataset.f;for(const c of $('mchips').querySelectorAll('[data-f]'))c.setAttribute('aria-pressed',c===b);renderM()});
+$('mq').addEventListener('input',renderM);
+$('ms').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const m=D.measures[+b.dataset.c];try{await navigator.clipboard.writeText(`${m.name} = ${m.expr}`);b.textContent='Copied'}catch(_){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy DAX',1500)});
+renderM();
+
+// ---- gallery ----
+const shots=[['p1','Executive Pulse: six KPI cards, monthly English vs non-English hours, category mix, YoY and the top-titles table'],['p2','Segment & Geography: non-English share by region, local-only share by country, genres, and a region → country matrix'],['p3','Trends & Diagnostics: quarterly non-English share, seasonality, and Steam releases, genres and price tiers'],['p4','Decisions & Action: evidence for D1 content mix, D2 localisation and D3 release calendar, with the recommendations'],['p5','Drill-through: Title Details for Bridgerton, keeping the 2024 filter'],['p6','Cross-filtering: Asia selected; the Year slicer (2024) is synced from page 1'],['tt','Report-page tooltip shown when hovering over a genre bar']];
+$('gal').innerHTML=shots.map(s=>`<figure class="shot" style="margin:0"><img src="img/${s[0]}.jpg" alt="${esc(s[1])}" loading="lazy"><p>${esc(s[1])}</p></figure>`).join('');
+let gi=0;const go=d=>{gi=Math.max(0,Math.min(shots.length-1,gi+d));$('gal').children[gi].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});$('gpos').textContent=`${gi+1} of ${shots.length}`};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+$('gal').addEventListener('scroll',()=>{const g=$('gal');gi=Math.round(g.scrollLeft/(g.children[0].offsetWidth+16));$('gpos').textContent=`${gi+1} of ${shots.length}`},{passive:true});
+$('gpos').textContent=`1 of ${shots.length}`;
+
+// ---- findings ----
+const bars=(rows,max,fmt)=>`<div class="rows">${rows.map(r=>`<div class="r${r[1]<0?' neg':''}"><span>${r[0]}</span><i class="${r[2]?'hi':''}" style="width:${Math.abs(r[1])/max*100}%"></i><b>${fmt(r[1])}</b></div>`).join('')}</div>`;
+const F=[
+ ['F1 · Q1','Viewing peaked in 2022 and recovered 10.6% in 2025','Global Top 10 hours, bn. 2023 −16.6%, 2024 −5.7%.',bars([['2022',42.4,1],['2023',35.4],['2024',33.4],['2025',36.9,1]],42.4,v=>v.toFixed(1))],
+ ['F2 · Q1','TV is 70% of hours, and non-English TV took share','Share of hours, 2022 → 2025.',bars([['English TV ’22',47.5],['English TV ’25',40.4],['Non-Eng. TV ’22',23.4,1],['Non-Eng. TV ’25',30.7,1]],50,v=>v+'%')],
+ ['F3 · Q2','Animation, Fantasy and Romance stay longest in the Top 10','Average weeks in the Top 10, genres with ≥50 titles.',bars([['Animation',3.58,1],['Fantasy',3.40,1],['Romance',3.27,1],['Reality-TV',2.11],['Documentary',1.87]],3.6,v=>v.toFixed(2))],
+ ['F4 · Q3','Non-English rose in 70 of 93 markets, but fell in Latin America','Change in non-English share of chart slots, 2022 → 2025, pp. Japan’s local-only share: 50%.',bars([['India',19.3,1],['Bangladesh',16.5,1],['Pakistan',13.6,1],['Asia',7.0,1],['Americas',-3.6],['Guatemala',-10.2]],19.3,v=>(v>0?'+':'−')+Math.abs(v).toFixed(1))],
+ ['F5 · Q4','Attention peaks in winter: January is 34% above August','Average weekly hours by month, m.',bars([['Jan',838,1],['Dec',808,1],['Oct',781,1],['Apr',650],['Aug',627]],838,v=>v)],
+ ['F6 · Q5','Higher-rated titles earn more hours, but don’t travel further','Hours per title by IMDb rating band, m. Rating vs countries reached: r = 0.03.',bars([['8.0+',165.4,1],['7.0–7.9',89.2],['6.0–6.9',42.8],['Below 6.0',32.0]],165.4,v=>v.toFixed(1))],
+ ['F7 · Q6','Steam releases doubled; free games review worst','Positive review ratio by price tier. Releases 12,288 (2022) → 24,973 (2025).',bars([['Free',72.8],['Under $5',85.7,1],['$5–14.99',86.4,1],['$15–29.99',86.1,1],['$30+',82.6,1]],100,v=>v.toFixed(1)+'%')]
+];
+$('fs').innerHTML=F.map(f=>`<article class="f"><span class="tag">${f[0]}</span><h3>${f[1]}</h3><p>${f[2]}</p>${f[3]}</article>`).join('');
+
+// ---- actions ----
+const R=[['R1','D1 Content mix','Favour series rated 7.0+ in Drama, Fantasy, Romance and Crime','Hours per title'],['R2','D1 Content mix','Keep non-English TV as a core pillar; grow non-English films','Non-English share of hours'],['R3','D2 Localisation','Dubbing and local titles in South Asia and Africa; local originals in Japan and Korea','Non-English and local-only entry share'],['R4','D2 Localisation','In Latin America, dub English-language hits into Spanish and Portuguese','Entry share of dubbed titles'],['R5','D3 Release calendar','Launch flagships in October, December and January; April–August for catalogue titles','Avg weekly hours in launch month'],['R6','Q6 Creator economy','Advise game partners to price in paid tiers ($5–29.99)','Positive review ratio by tier']];
+$('recs').innerHTML=R.map(r=>`<tr><td class="id">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const L=[['Top 10 only','Only hits are visible; country lists have ranks, not hours.'],['Labels and matching','“Non-English” is Netflix’s label; 82.7% of titles matched IMDb (94.5% of hours).'],['Periods','2021 is half a year; views exist only from June 2023; Russia left in 2022.'],['Steam snapshot','Current prices, cumulative reviews, banded owner estimates.'],['Association, not cause','There is no marketing or budget data, so pilot R3 and R5 before scaling.']];
+$('lims').innerHTML='<h3>Limitations</h3>'+L.map(l=>`<div><b>${l[0]}</b>${l[1]}</div>`).join('');
+
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

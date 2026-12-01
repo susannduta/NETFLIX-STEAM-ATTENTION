@@ -50,6 +50,12 @@ Raw data are **not** committed: the files exceed GitHub's limits, and IMDb data 
 2. Run `python docs/scripts/extract_imdb_no_episodes.py "Streaming/IMDb"` (removes TV-episode rows only; transformation log T00).
 3. Open `powerbi/streamlined.pbix`. In Power Query, set the `pDataFolder` parameter to your `Streaming` folder, then select **Refresh** (about 10 minutes).
 
+## Project showcase app
+An interactive web page that walks through the whole project: overview, the 47 cleaning steps (searchable), a clickable star-schema model, all 29 DAX measures with their Python checks, the dashboard gallery, findings and recommendations.
+
+- Open `app/index.html` in any browser, or
+- view it online with GitHub Pages: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**, then open `https://<your-username>.github.io/<repository-name>/app/`.
+
 ## Dashboard
 | Page | Purpose |
 |---|---|
@@ -84,6 +90,7 @@ Top 10 data only (survivorship); 2021 is half a year; views exist only from June
 ## Repository layout
 ```
 powerbi/        streamlined.pbix (final Power BI file)
+app/            interactive project showcase (index.html + img/)
 docs/           final report (.docx/.pdf), weekly reports, proposal, data dictionary, transformation log,
                 QA summary, data model, DAX catalogue, findings, contribution record, defence notes
 docs/powerquery Power Query M for every query
