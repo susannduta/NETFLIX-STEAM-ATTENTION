@@ -1,6 +1,6 @@
-# DAX measure catalogue (Week 3, Section 4)
+# DAX measure catalogue
 
-All measures live in the `_Measures` table (display folders 1–4). Script: `docs/model/measures.tmdl`. Validation: DAX query view (Query 3) vs `docs/scripts/validate_measures.py` (Python). Values are for the full study period (Jul 2021 – Dec 2025) unless a date is shown.
+All measures live in the `_Measures` table. Script: `docs/model/measures.tmdl`. Validation: DAX query view vs `docs/scripts/validate_measures.py` . Values are for the full study period (Jul 2021 – Dec 2025) unless a date is shown.
 
 | # | Measure | Folder | DAX | Definition / purpose | Format | DAX result | Python check |
 |---|---|---|---|---|---|---|---|
@@ -31,12 +31,12 @@ All measures live in the `_Measures` table (display folders 1–4). Script: `doc
 
 ## Issue found during validation
 
-`Non-English Share YoY (pp)` first returned +41% for 2021, because the missing 2020 value was treated as zero. It was rewritten with a variable and `IF(NOT ISBLANK(...))` so it returns blank when no prior year exists (DAX query view Query 4, model updated).
+`Non-English Share YoY (pp)` first returned +41% for 2021, because the missing 2020 value was treated as zero. It was rewritten with a variable and `IF(NOT ISBLANK(...))` so it returns blank when no prior year exists.
 
 ## Notes for interpretation
 
-- 2021 covers Jul–Dec only, so 2022 YoY (+109%) reflects a half-year base, not real growth.
-- `Total Views` exists only from 18 Jun 2023 (Netflix methodology change).
+- 2021 covers Jul–Dec only, so 2022 YoY reflects a half-year base, not real growth.
+- `Total Views` exists only from 18 Jun 2023.
 - Genre-level measures count a title under each of its genres; totals across genres are not additive.
 
 ## Added in Week 4 (report pages)
@@ -47,7 +47,7 @@ All measures live in the `_Measures` table (display folders 1–4). Script: `doc
 | 26 | Local-Only Entry Share | `DIVIDE ( CALCULATE ( [Country Chart Entries], Dim_Title[Language] = "Local charts only" ), [Country Chart Entries] )` | 0.0% | Share of slots held by titles never in the global Top 10 (overall 16%; Japan 50%) |
 | 27 | Hours Viewed YoY % (Latest Year) | `VAR LatestYear = MAX ( Dim_Date[Year] ) RETURN CALCULATE ( [Hours Viewed YoY %], Dim_Date[Year] = LatestYear )` | +0.0%;-0.0% | Card-safe YoY: latest selected year vs prior (2025: +10.6%) |
 
-## Added in Week 5 (decision support)
+## Added in Week 5 
 
 | # | Measure | DAX | Format | Purpose |
 |---|---|---|---|---|
