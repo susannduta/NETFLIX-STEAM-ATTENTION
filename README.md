@@ -1,7 +1,7 @@
 # What Drives Audience Attention?
-**Content performance and audience trends across streaming (Netflix) and PC gaming (Steam), July 2021 – December 2025**
+**Content performance and audience trends across streaming and PC gaming, July 2021 – December 2025**
 
-DSA 3050A Business Intelligence & Data Visualization, Group Project (Theme 12: Streaming, Creator Economy and Digital Media Trends)
+DSA 3050A Business Intelligence & Data Visualization, Group Project
 
 | Member | Student ID |
 |---|---|
