@@ -19,7 +19,7 @@ A content strategy and acquisition team needs an evidence-based view of which co
 | Q2 | Which genres stay longest in the Top 10? |
 | Q3 | Which countries chart the widest range of titles, and where is non-English content gaining ground? |
 | Q4 | Are there seasonal peaks that should inform release timing? |
-| Q5 | Is IMDb rating associated with viewing and reach? (association only) |
+| Q5 | Is IMDb rating associated with viewing and reach? |
 | Q6 | Which Steam genres and price tiers are growing in releases and engagement? |
 
 **KPIs:** Total Hours Viewed · Avg Weeks in Top 10 · Country Reach · Non-English Share (of hours and of chart entries) · Avg IMDb Rating · Steam Positive Review Ratio · YoY Growth %.
