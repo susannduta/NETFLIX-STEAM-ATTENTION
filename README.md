@@ -24,7 +24,7 @@ A content strategy and acquisition team needs an evidence-based view of which co
 
 **KPIs:** Total Hours Viewed · Avg Weeks in Top 10 · Country Reach · Non-English Share (of hours and of chart entries) · Avg IMDb Rating · Steam Positive Review Ratio · YoY Growth %.
 
-## Data sources (accessed 28 Nov 2026)
+## Data sources accessed 28 Nov 2026
 | Dataset | Publisher | Link | Raw rows |
 |---|---|---|---|
 | Netflix Top 10, global | Netflix Tudum | https://www.netflix.com/tudum/top10/data/all-weeks-global.tsv | 11,240 |
@@ -34,14 +34,14 @@ A content strategy and acquisition team needs an evidence-based view of which co
 | IMDb title.basics, title.ratings | IMDb Non-Commercial Datasets | https://datasets.imdbws.com/ | 12,979,994 / 1,734,008 |
 | UN M49 regions | UN Statistics Division | https://unstats.un.org/unsd/methodology/m49/ | reference |
 
-*Information courtesy of IMDb (https://www.imdb.com). Used with permission.*
+*Information courtesy of IMDb (https://www.imdb.com).*
 
 Raw data are **not** committed: the files exceed GitHub's limits, and IMDb data may not be redistributed. All data are public and aggregated; there is no personal data.
 
 ## Methodology
 1. **Week 1 – Audit:** proposal, data dictionary, Python profile of every file (`docs/profile_datasets.py`, `docs/data_profile.json`).
 2. **Week 2 – Power Query:** 47 logged transformations with reasons and before/after row counts (`docs/transformation_log.md`, `docs/powerquery/*.m`), and a QA query (`docs/qa_summary.md`).
-3. **Week 3 – Model and DAX:** star (constellation) schema of 3 facts, 3 dimensions and 2 genre bridges, with a marked date table (`docs/data_model.md`, `docs/model/`). 29 measures (`docs/dax_catalogue.md`), all checked against Python (`docs/scripts/validate_measures.py`).
+3. **Week 3 – Model and DAX:** star schema of 3 facts, 3 dimensions and 2 genre bridges, with a marked date table (`docs/data_model.md`, `docs/model/`). 29 measures (`docs/dax_catalogue.md`), all checked against Python (`docs/scripts/validate_measures.py`).
 4. **Week 4 – Report:** 4 pages plus drill-through and tooltip pages, 51 visuals, a custom theme, synced slicers (`docs/report_design.md`; pages are generated reproducibly by `docs/scripts/build_report_pages.py`).
 5. **Week 5 – Decisions:** findings, recommendations, limitations and testing (`docs/findings_and_recommendations.md`).
 
@@ -51,7 +51,7 @@ Raw data are **not** committed: the files exceed GitHub's limits, and IMDb data 
 3. Open `powerbi/streamlined.pbix`. In Power Query, set the `pDataFolder` parameter to your `Streaming` folder, then select **Refresh** (about 10 minutes).
 
 ## Project showcase app
-An interactive web page that walks through the whole project: overview, the 47 cleaning steps (searchable), a clickable star-schema model, all 29 DAX measures with their Python checks, the dashboard gallery, findings and recommendations.
+An interactive web page that walks through the whole project: overview, the 47 cleaning steps, a clickable star-schema model, all 29 DAX measures with their Python checks, the dashboard gallery, findings and recommendations.
 
 - Open `app/index.html` in any browser, or
 - view it online with GitHub Pages: **Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save**, then open `https://<your-username>.github.io/<repository-name>/app/`.
@@ -59,11 +59,11 @@ An interactive web page that walks through the whole project: overview, the 47 c
 ## Dashboard
 | Page | Purpose |
 |---|---|
-| Executive Pulse | KPIs, monthly trend (English vs non-English), category mix, YoY, top titles |
+| Executive Pulse | KPIs, monthly trend, category mix, YoY, top titles |
 | Segment & Geography | Non-English and local-only share by region and country, genres, rating vs staying power |
 | Trends & Diagnostics | Quarterly mix, seasonality, Steam releases, genres and price tiers |
 | Decisions & Action | Evidence and recommendations for D1 content mix, D2 localisation, D3 release calendar |
-| Title Details (hidden) | Drill-through for any title |
+| Title Details | Drill-through for any title |
 
 Screenshots: `screenshots/week1` … `screenshots/week5`.
 
@@ -85,7 +85,7 @@ Screenshots: `screenshots/week1` … `screenshots/week5`.
 - **R6 (Q6):** advise game partners to price in paid tiers ($5–29.99).
 
 ## Limitations
-Top 10 data only; 2021 is half a year; views exist only from June 2023; "Non-English" is Netflix's label; IMDb match covers 82.7% of titles (94.5% of hours); genres overlap; Russia left in March 2022; Steam is a snapshot (current prices, cumulative reviews, banded owners). Findings are associations, not causes.
+Top 10 data only; 2021 is half a year; views exist only from June 2023; "Non-English" is Netflix's label; IMDb match covers 82.7% of titles (94.5% of hours); genres overlap; Russia left in March 2022; Steam is a snapshot of current prices, cumulative reviews, banded owners. Findings are associations, not causes.
 
 ## Repository layout
 ```
