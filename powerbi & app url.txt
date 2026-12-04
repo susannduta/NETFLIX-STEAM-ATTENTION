@@ -1,0 +1,7 @@
+powerbi url
+
+https://app.powerbi.com/view?r=eyJrIjoiNGJjZGVmODUtOGM5Yy00NDRlLThlY2MtMDI3NzlmYjhmZTE1IiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9
+
+app url
+
+https://susannduta.github.io/NETFLIX-STEAM-ATTENTION/app/
